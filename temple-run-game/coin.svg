@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <circle cx="12" cy="12" r="11" fill="#c8922a"/>
+  <circle cx="12" cy="12" r="9"  fill="#d4a030"/>
+  <circle cx="12" cy="12" r="7"  fill="none" stroke="#e8b840" stroke-width="0.8"/>
+  <text x="12" y="16" text-anchor="middle" font-size="9" font-weight="bold" fill="#7a4800" font-family="serif">$</text>
+</svg>

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Temple Escape — Endless Runner</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+<!-- ═══════════════════════  SCREENS  ═══════════════════════ -->
+
+<!-- TITLE SCREEN -->
+<div id="titleScreen" class="screen active">
+  <canvas id="bgCanvas"></canvas>
+  <div class="title-overlay">
+    <div class="torch torch-left"></div>
+    <div class="torch torch-right"></div>
+    <div class="title-content">
+      <div class="title-eyebrow">AN ENDLESS PURSUIT</div>
+      <h1 class="game-title">TEMPLE<br><span>ESCAPE</span></h1>
+      <div class="title-divider"><span></span><img src="assets/gem.svg" alt="" /><span></span></div>
+      <p class="title-sub">Outrun the curse. Collect the relics. Survive the ancient wrath.</p>
+      <button id="playBtn" class="btn-primary">BEGIN THE RUN</button>
+      <button id="howBtn" class="btn-secondary">HOW TO PLAY</button>
+      <div class="hi-score-display">BEST: <span id="titleHiScore">0</span></div>
+    </div>
+    <div class="title-floor"></div>
+  </div>
+</div>
+
+<!-- HOW TO PLAY -->
+<div id="howScreen" class="screen">
+  <div class="how-panel">
+    <h2 class="panel-title">HOW TO PLAY</h2>
+    <div class="controls-grid">
+      <div class="ctrl"><div class="key">↑ / W / Space</div><div class="ctrl-label">Jump</div></div>
+      <div class="ctrl"><div class="key">↓ / S</div><div class="ctrl-label">Slide</div></div>
+      <div class="ctrl"><div class="key">← / A</div><div class="ctrl-label">Lane Left</div></div>
+      <div class="ctrl"><div class="key">→ / D</div><div class="ctrl-label">Lane Right</div></div>
+    </div>
+    <p class="how-note">On mobile — swipe in any direction.</p>
+    <p class="how-note">Collect <strong>gold coins</strong> for score. Grab <strong>relics</strong> for bonus multipliers.<br>Avoid obstacles or the curse catches up!</p>
+    <button id="backBtn" class="btn-secondary">BACK</button>
+  </div>
+</div>
+
+<!-- GAME SCREEN -->
+<div id="gameScreen" class="screen">
+  <canvas id="gameCanvas"></canvas>
+
+  <!-- HUD -->
+  <div id="hud">
+    <div class="hud-left">
+      <div class="hud-score-label">SCORE</div>
+      <div class="hud-score" id="scoreDisplay">0</div>
+    </div>
+    <div class="hud-center">
+      <div class="hud-coins" id="coinDisplay">
+        <img src="assets/coin.svg" alt="coins" class="hud-icon" /> <span id="coinCount">0</span>
+      </div>
+    </div>
+    <div class="hud-right">
+      <div class="hud-mult-label">MULTIPLIER</div>
+      <div class="hud-mult" id="multDisplay">×1</div>
+    </div>
+  </div>
+
+  <!-- distance bar -->
+  <div id="distanceBar">
+    <div id="distanceFill"></div>
+    <span id="distanceLabel">0 m</span>
+  </div>
+
+  <!-- Power-up indicators -->
+  <div id="powerIndicators"></div>
+
+  <!-- Pause btn -->
+  <button id="pauseBtn" class="hud-btn">⏸</button>
+</div>
+
+<!-- PAUSE SCREEN -->
+<div id="pauseScreen" class="screen">
+  <div class="pause-panel">
+    <h2 class="panel-title">PAUSED</h2>
+    <button id="resumeBtn" class="btn-primary">RESUME</button>
+    <button id="restartBtn" class="btn-secondary">RESTART</button>
+    <button id="menuBtn"    class="btn-secondary">MAIN MENU</button>
+  </div>
+</div>
+
+<!-- GAME OVER SCREEN -->
+<div id="gameOverScreen" class="screen">
+  <div class="go-panel">
+    <div class="go-skull">💀</div>
+    <h2 class="go-title">THE CURSE CAUGHT YOU</h2>
+    <div class="go-stats">
+      <div class="go-stat"><span class="go-label">SCORE</span><span class="go-value" id="goScore">0</span></div>
+      <div class="go-stat"><span class="go-label">BEST</span><span class="go-value" id="goHiScore">0</span></div>
+      <div class="go-stat"><span class="go-label">COINS</span><span class="go-value" id="goCoins">0</span></div>
+      <div class="go-stat"><span class="go-label">DISTANCE</span><span class="go-value" id="goDist">0 m</span></div>
+    </div>
+    <div id="newRecord" class="new-record hidden">🏆 NEW RECORD!</div>
+    <button id="goPlayBtn" class="btn-primary">RUN AGAIN</button>
+    <button id="goMenuBtn" class="btn-secondary">MAIN MENU</button>
+  </div>
+</div>
+
+<!-- particle canvas overlay -->
+<canvas id="particleCanvas"></canvas>
+
+<script src="assets/sounds.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
